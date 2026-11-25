@@ -13,7 +13,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles_v2.css?v=3.9.6">
+    <link rel="stylesheet" href="styles_v2.css?v=3.9.9">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -289,7 +289,7 @@
 
                 <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-800/80">
                     <div class="bg-slate-900/60 p-2.5 sm:p-3 rounded-xl border border-slate-800/60 text-center flex flex-col justify-between">
-                        <span class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider block leading-tight break-words" data-i18n="subscriptions.status.active">Active</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold text-slate-400 uppercase tracking-wider block leading-tight break-words" data-i18n="subscriptions.active">Your active subscriptions</span>
                         <p id="stat-active" class="text-xl font-bold text-white font-mono mt-1">0</p>
                     </div>
                     <div class="bg-slate-900/60 p-2.5 sm:p-3 rounded-xl border border-slate-800/60 text-center flex flex-col justify-between">
@@ -301,6 +301,7 @@
                         <p id="stat-spent" class="text-xl font-bold text-ton-300 font-mono mt-1">0.00</p>
                     </div>
                 </div>
+                <p class="text-[10px] leading-relaxed text-slate-500 mt-3" data-i18n="subscriptions.scope">This page counts channels you subscribe to. Subscriber counts for channels you own are shown in My Channels.</p>
             </div>
 
             <div id="subscriptions-list" class="space-y-3"></div>
@@ -567,7 +568,7 @@
     </div>
 
     <!-- Translations are bundled in app.js; do not load translations.js separately. -->
-    <script src="app.js?v=3.9.8"></script>
+    <script src="app.js?v=3.9.9"></script>
 
 </body>
 </html>
