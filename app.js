@@ -1,4 +1,4 @@
-// MySubHub Frontend v3.9.7 - Telegram-native channel sharing + 2% platform fee + unified channel onboarding
+// MySubHub Frontend v3.9.9 - subscription privacy, creator metrics and admin moderation
 // Phase 1: Low-resource API and discovery optimization
 // Phase 2: Channel detail pages, creator analytics, and marketplace sharing
 
@@ -66,7 +66,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'Loading...', retry: 'Retry', cancel: 'Cancel', save: 'Save', delete: 'Delete', edit: 'Edit', close: 'Close' },
     discover: { title: 'Discover Channels', search: 'Search channels...', categories: 'Categories', sort: 'Sort by', popular: 'Popular', recent: 'Recent', rating: 'Rating', price_low: 'Price: Low to High', price_high: 'Price: High to Low', no_results: 'No channels found', subscribe: 'Subscribe' },
     notifications: { title: 'Notifications', mark_all_read: 'Mark all as read', no_notifications: 'No notifications yet', subscription_expired: 'Subscription Expired', subscription_success: 'Subscription Activated', referral_credit: 'Referral Credit Earned', withdrawal_approved: 'Withdrawal Approved' },
-    subscriptions: { title: 'My Subscriptions', active: 'Active', expired: 'Expired', expiring: 'Expiring', renew: 'Renew', rate: 'Rate', report: 'Report', open: 'Open', no_subs: 'No subscriptions yet' },
+    subscriptions: { title: 'My Subscriptions', active: 'Your active subscriptions', expired: 'Expired', expiring: 'Expiring', renew: 'Renew', rate: 'Rate', report: 'Report', open: 'Open', no_subs: 'No subscriptions yet', scope: 'This page counts channels you subscribe to. Subscriber counts for channels you own are shown in My Channels.' },
     channels: { title: 'My Channels', add: 'Add Channel', edit: 'Edit', copy: 'Copy', forward: 'Forward', delete: 'Delete', active: 'Active', inactive: 'Inactive', no_channels: 'No channels yet', add_first: 'Add Your First Channel', bot_admin_required: 'Bot Admin Access Required', bot_admin_instructions: 'Add @MySubsHub_bot as administrator to your channel first' },
     referrals: { title: 'Referral Program', balance: 'Balance', referrals: 'Referrals', earned: 'Earned', your_link: 'Your Referral Link', copy_link: 'Copy Link', earn_10_percent: 'Earn 10% credits when friends subscribe via your link', credits_note: 'Credits can be used for subscriptions but cannot be withdrawn' },
     admin: { title: 'Admin Panel', channels: 'All Channels', reports: 'Reported Channels', withdrawals: 'Pending Withdrawals', approve: 'Approve', ban: 'Ban', dismiss: 'Dismiss' },
@@ -78,7 +78,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'در حال بارگذاری...', retry: 'تلاش مجدد', cancel: 'لغو', save: 'ذخیره', delete: 'حذف', edit: 'ویرایش', close: 'بستن' },
     discover: { title: 'کشف کانال‌ها', search: 'جستجوی کانال‌ها...', categories: 'دسته‌بندی‌ها', sort: 'مرتب‌سازی', popular: 'محبوب', recent: 'اخیر', rating: 'امتیاز', price_low: 'قیمت: کم به زیاد', price_high: 'قیمت: زیاد به کم', no_results: 'کانالی یافت نشد', subscribe: 'اشتراک' },
     notifications: { title: 'اعلان‌ها', mark_all_read: 'علامت‌گذاری همه به عنوان خوانده شده', no_notifications: 'هنوز اعلانی وجود ندارد', subscription_expired: 'اشتراک منقضی شد', subscription_success: 'اشتراک فعال شد', referral_credit: 'اعتبار معرفی کسب شد', withdrawal_approved: 'برداشت تایید شد' },
-    subscriptions: { title: 'اشتراک‌های من', active: 'فعال', expired: 'منقضی', expiring: 'در حال انقضا', renew: 'تمدید', rate: 'امتیاز', report: 'گزارش', open: 'باز کردن', no_subs: 'هنوز اشتراکی وجود ندارد' },
+    subscriptions: { title: 'اشتراک‌های من', active: 'اشتراک‌های فعال شما', expired: 'منقضی', expiring: 'در حال انقضا', renew: 'تمدید', rate: 'امتیاز', report: 'گزارش', open: 'باز کردن', no_subs: 'هنوز اشتراکی وجود ندارد', scope: 'این صفحه کانال‌هایی را می‌شمارد که شما مشترک آن‌ها هستید. تعداد مشترکان کانال‌های خودتان در بخش کانال‌های من نمایش داده می‌شود.' },
     channels: { title: 'کانال‌های من', add: 'افزودن کانال', edit: 'ویرایش', copy: 'کپی', forward: 'ارسال', delete: 'حذف', active: 'فعال', inactive: 'غیرفعال', no_channels: 'هنوز کانالی وجود ندارد', add_first: 'اولین کانال خود را اضافه کنید', bot_admin_required: 'دسترسی مدیر ربات مورد نیاز است', bot_admin_instructions: 'ابتدا @MySubsHub_bot را به عنوان مدیر به کانال خود اضافه کنید' },
     referrals: { title: 'برنامه معرفی', balance: 'موجودی', referrals: 'معرفی‌ها', earned: 'کسب شده', your_link: 'لینک معرفی شما', copy_link: 'کپی لینک', earn_10_percent: 'با اشتراک دوستان از طریق لینک شما 10% اعتبار کسب کنید', credits_note: 'اعتبارها می‌توانند برای اشتراک استفاده شوند اما قابل برداشت نیستند' },
     admin: { title: 'پنل مدیر', channels: 'همه کانال‌ها', reports: 'کانال‌های گزارش شده', withdrawals: 'برداشت‌های در انتظار', approve: 'تایید', ban: 'مسدود', dismiss: 'رد' },
@@ -90,7 +90,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'लोड हो रहा है...', retry: 'पुनः प्रयास करें', cancel: 'रद्द करें', save: 'सहेजें', delete: 'हटाएं', edit: 'संपादित करें', close: 'बंद करें' },
     discover: { title: 'चैनल खोजें', search: 'चैनल खोजें...', categories: 'श्रेणियाँ', sort: 'क्रमबद्ध करें', popular: 'लोकप्रिय', recent: 'हालिया', rating: 'रेटिंग', price_low: 'मूल्य: कम से अधिक', price_high: 'मूल्य: अधिक से कम', no_results: 'कोई चैनल नहीं मिला', subscribe: 'सदस्यता लें' },
     notifications: { title: 'सूचनाएँ', mark_all_read: 'सभी को पढ़ा हुआ चिह्नित करें', no_notifications: 'अभी तक कोई सूचना नहीं', subscription_expired: 'सदस्यता समाप्त', subscription_success: 'सदस्यता सक्रिय', referral_credit: 'रेफरल क्रेडिट अर्जित', withdrawal_approved: 'निकासी स्वीकृत' },
-    subscriptions: { title: 'मेरी सदस्यता', active: 'सक्रिय', expired: 'समाप्त', expiring: 'समाप्ति के करीब', renew: 'नवीनीकरण', rate: 'रेट', report: 'रिपोर्ट', open: 'खोलें', no_subs: 'अभी तक कोई सदस्यता नहीं' },
+    subscriptions: { title: 'मेरी सदस्यता', active: 'आपकी सक्रिय सदस्यताएँ', expired: 'समाप्त', expiring: 'समाप्ति के करीब', renew: 'नवीनीकरण', rate: 'रेट', report: 'रिपोर्ट', open: 'खोलें', no_subs: 'अभी तक कोई सदस्यता नहीं', scope: 'यह पेज उन चैनलों की गिनती करता है जिन्हें आपने सब्सक्राइब किया है। आपके अपने चैनलों के सब्सक्राइबर My Channels में दिखते हैं।' },
     channels: { title: 'मेरे चैनल', add: 'चैनल जोड़ें', edit: 'संपादित करें', copy: 'कॉपी', forward: 'फॉरवर्ड', delete: 'हटाएं', active: 'सक्रिय', inactive: 'निष्क्रिय', no_channels: 'अभी तक कोई चैनल नहीं', add_first: 'अपना पहला चैनल जोड़ें', bot_admin_required: 'बॉट व्यवस्थापक पहुँच आवश्यक', bot_admin_instructions: 'पहले @MySubsHub_bot को अपने चैनल में व्यवस्थापक के रूप में जोड़ें' },
     referrals: { title: 'रेफरल कार्यक्रम', balance: 'शेष', referrals: 'रेफरल', earned: 'अर्जित', your_link: 'आपका रेफरल लिंक', copy_link: 'लिंक कॉपी करें', earn_10_percent: 'अपने लिंक के माध्यम से दोस्तों की सदस्यता पर 10% क्रेडिट कमाएं', credits_note: 'क्रेडिट का उपयोग सदस्यता के लिए किया जा सकता है लेकिन वापस नहीं लिया जा सकता' },
     admin: { title: 'व्यवस्थापक पैनल', channels: 'सभी चैनल', reports: 'रिपोर्ट किए गए चैनल', withdrawals: 'लंबित निकासी', approve: 'स्वीकृत', ban: 'प्रतिबंध', dismiss: 'खारिज' },
@@ -102,7 +102,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'Загрузка...', retry: 'Повторить', cancel: 'Отмена', save: 'Сохранить', delete: 'Удалить', edit: 'Редактировать', close: 'Закрыть' },
     discover: { title: 'Обзор каналов', search: 'Поиск каналов...', categories: 'Категории', sort: 'Сортировать', popular: 'Популярные', recent: 'Недавние', rating: 'Рейтинг', price_low: 'Цена: по возрастанию', price_high: 'Цена: по убыванию', no_results: 'Каналы не найдены', subscribe: 'Подписаться' },
     notifications: { title: 'Уведомления', mark_all_read: 'Отметить все как прочитанные', no_notifications: 'Пока нет уведомлений', subscription_expired: 'Подписка истекла', subscription_success: 'Подписка активирована', referral_credit: 'Реферальный кредит получен', withdrawal_approved: 'Вывод одобрен' },
-    subscriptions: { title: 'Мои подписки', active: 'Активные', expired: 'Истекшие', expiring: 'Истекающие', renew: 'Продлить', rate: 'Оценить', report: 'Пожаловаться', open: 'Открыть', no_subs: 'Пока нет подписок' },
+    subscriptions: { title: 'Мои подписки', active: 'Ваши активные подписки', expired: 'Истекшие', expiring: 'Истекающие', renew: 'Продлить', rate: 'Оценить', report: 'Пожаловаться', open: 'Открыть', no_subs: 'Пока нет подписок', scope: 'Здесь учитываются каналы, на которые подписаны вы. Число подписчиков ваших каналов отображается в разделе «Мои каналы».' },
     channels: { title: 'Мои каналы', add: 'Добавить канал', edit: 'Редактировать', copy: 'Копировать', forward: 'Переслать', delete: 'Удалить', active: 'Активный', inactive: 'Неактивный', no_channels: 'Пока нет каналов', add_first: 'Добавьте свой первый канал', bot_admin_required: 'Требуется доступ администратора бота', bot_admin_instructions: 'Сначала добавьте @MySubsHub_bot как администратора в ваш канал' },
     referrals: { title: 'Реферальная программа', balance: 'Баланс', referrals: 'Рефералы', earned: 'Заработано', your_link: 'Ваша реферальная ссылка', copy_link: 'Копировать ссылку', earn_10_percent: 'Зарабатывайте 10% кредитов, когда друзья подписываются по вашей ссылке', credits_note: 'Кредиты можно использовать для подписок, но нельзя вывести' },
     admin: { title: 'Панель администратора', channels: 'Все каналы', reports: 'Каналы с жалобами', withdrawals: 'Ожидающие выводы', approve: 'Одобрить', ban: 'Заблокировать', dismiss: 'Отклонить' },
@@ -114,7 +114,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'جاري التحميل...', retry: 'إعادة المحاولة', cancel: 'إلغاء', save: 'حفظ', delete: 'حذف', edit: 'تعديل', close: 'إغلاق' },
     discover: { title: 'اكتشف القنوات', search: 'البحث عن القنوات...', categories: 'الفئات', sort: 'ترتيب', popular: 'شائع', recent: 'حديث', rating: 'التقييم', price_low: 'السعر: من الأقل', price_high: 'السعر: من الأعلى', no_results: 'لم يتم العثور على قنوات', subscribe: 'اشترك' },
     notifications: { title: 'الإشعارات', mark_all_read: 'تحديد الكل كمقروء', no_notifications: 'لا توجد إشعارات حتى الآن', subscription_expired: 'انتهت صلاحية الاشتراك', subscription_success: 'تم تفعيل الاشتراك', referral_credit: 'تم كسب رصيد الإحالة', withdrawal_approved: 'تم الموافقة على السحب' },
-    subscriptions: { title: 'اشتراكاتي', active: 'نشط', expired: 'منتهي', expiring: 'ينتهي قريباً', renew: 'تجديد', rate: 'تقييم', report: 'إبلاغ', open: 'فتح', no_subs: 'لا توجد اشتراكات حتى الآن' },
+    subscriptions: { title: 'اشتراكاتي', active: 'اشتراكاتك النشطة', expired: 'منتهي', expiring: 'ينتهي قريباً', renew: 'تجديد', rate: 'تقييم', report: 'إبلاغ', open: 'فتح', no_subs: 'لا توجد اشتراكات حتى الآن', scope: 'تعرض هذه الصفحة القنوات التي اشتركت فيها أنت. يظهر عدد المشتركين في قنواتك ضمن «قنواتي».' },
     channels: { title: 'قنواتي', add: 'إضافة قناة', edit: 'تعديل', copy: 'نسخ', forward: 'إعادة توجيه', delete: 'حذف', active: 'نشط', inactive: 'غير نشط', no_channels: 'لا توجد قنوات حتى الآن', add_first: 'أضف قناتك الأولى', bot_admin_required: 'مطلوب وصول مسؤول البوت', bot_admin_instructions: 'أضف @MySubsHub_bot كمسؤول إلى قناتك أولاً' },
     referrals: { title: 'برنامج الإحالة', balance: 'الرصيد', referrals: 'الإحالات', earned: 'المكتسب', your_link: 'رابط الإحالة الخاص بك', copy_link: 'نسخ الرابط', earn_10_percent: 'اكسب 10% من الرصيد عندما يشترك الأصدقاء عبر رابطك', credits_note: 'يمكن استخدام الأرصدة للاشتراكات ولكن لا يمكن سحبها' },
     admin: { title: 'لوحة المسؤول', channels: 'جميع القنوات', reports: 'القنوات المبلغ عنها', withdrawals: 'عمليات السحب المعلقة', approve: 'موافقة', ban: 'حظر', dismiss: 'رفض' },
@@ -126,7 +126,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: '加载中...', retry: '重试', cancel: '取消', save: '保存', delete: '删除', edit: '编辑', close: '关闭' },
     discover: { title: '发现频道', search: '搜索频道...', categories: '分类', sort: '排序', popular: '热门', recent: '最新', rating: '评分', price_low: '价格：从低到高', price_high: '价格：从高到低', no_results: '未找到频道', subscribe: '订阅' },
     notifications: { title: '通知', mark_all_read: '全部标记为已读', no_notifications: '暂无通知', subscription_expired: '订阅已过期', subscription_success: '订阅已激活', referral_credit: '获得推荐积分', withdrawal_approved: '提款已批准' },
-    subscriptions: { title: '我的订阅', active: '活跃', expired: '已过期', expiring: '即将过期', renew: '续订', rate: '评分', report: '举报', open: '打开', no_subs: '暂无订阅' },
+    subscriptions: { title: '我的订阅', active: '您已订阅的活跃频道', expired: '已过期', expiring: '即将过期', renew: '续订', rate: '评分', report: '举报', open: '打开', no_subs: '暂无订阅', scope: '此页统计您订阅的频道。您自己频道的订阅者数量显示在“我的频道”中。' },
     channels: { title: '我的频道', add: '添加频道', edit: '编辑', copy: '复制', forward: '转发', delete: '删除', active: '活跃', inactive: '不活跃', no_channels: '暂无频道', add_first: '添加您的第一个频道', bot_admin_required: '需要机器人管理员权限', bot_admin_instructions: '首先将 @MySubsHub_bot 添加为频道的管理员' },
     referrals: { title: '推荐计划', balance: '余额', referrals: '推荐', earned: '已赚取', your_link: '您的推荐链接', copy_link: '复制链接', earn_10_percent: '通过您的链接订阅的朋友可获得10%积分', credits_note: '积分可用于订阅，但不能提取' },
     admin: { title: '管理员面板', channels: '所有频道', reports: '被举报的频道', withdrawals: '待处理提款', approve: '批准', ban: '禁止', dismiss: '驳回' },
@@ -138,7 +138,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'Memuat...', retry: 'Coba Lagi', cancel: 'Batal', save: 'Simpan', delete: 'Hapus', edit: 'Edit', close: 'Tutup' },
     discover: { title: 'Temukan Channel', search: 'Cari channel...', categories: 'Kategori', sort: 'Urutkan', popular: 'Populer', recent: 'Terbaru', rating: 'Rating', price_low: 'Harga: Rendah ke Tinggi', price_high: 'Harga: Tinggi ke Rendah', no_results: 'Tidak ada channel ditemukan', subscribe: 'Berlangganan' },
     notifications: { title: 'Notifikasi', mark_all_read: 'Tandai semua sudah dibaca', no_notifications: 'Belum ada notifikasi', subscription_expired: 'Langganan Kedaluwarsa', subscription_success: 'Langganan Diaktifkan', referral_credit: 'Kredit Referral Diperoleh', withdrawal_approved: 'Penarikan Disetujui' },
-    subscriptions: { title: 'Langganan Saya', active: 'Aktif', expired: 'Kedaluwarsa', expiring: 'Segera Kedaluwarsa', renew: 'Perpanjang', rate: 'Beri Rating', report: 'Laporkan', open: 'Buka', no_subs: 'Belum ada langganan' },
+    subscriptions: { title: 'Langganan Saya', active: 'Langganan aktif Anda', expired: 'Kedaluwarsa', expiring: 'Segera Kedaluwarsa', renew: 'Perpanjang', rate: 'Beri Rating', report: 'Laporkan', open: 'Buka', no_subs: 'Belum ada langganan', scope: 'Halaman ini menghitung channel yang Anda langgani. Jumlah pelanggan channel milik Anda ditampilkan di Channel Saya.' },
     channels: { title: 'Channel Saya', add: 'Tambah Channel', edit: 'Edit', copy: 'Salin', forward: 'Teruskan', delete: 'Hapus', active: 'Aktif', inactive: 'Tidak Aktif', no_channels: 'Belum ada channel', add_first: 'Tambahkan Channel Pertama Anda', bot_admin_required: 'Akses Admin Bot Diperlukan', bot_admin_instructions: 'Tambahkan @MySubsHub_bot sebagai admin ke channel Anda terlebih dahulu' },
     referrals: { title: 'Program Referral', balance: 'Saldo', referrals: 'Referral', earned: 'Diperoleh', your_link: 'Link Referral Anda', copy_link: 'Salin Link', earn_10_percent: 'Dapatkan 10% kredit ketika teman berlangganan melalui link Anda', credits_note: 'Kredit dapat digunakan untuk langganan tetapi tidak dapat ditarik' },
     admin: { title: 'Panel Admin', channels: 'Semua Channel', reports: 'Channel Dilaporkan', withdrawals: 'Penarikan Tertunda', approve: 'Setujui', ban: 'Blokir', dismiss: 'Tolak' },
@@ -150,7 +150,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'Carregando...', retry: 'Tentar Novamente', cancel: 'Cancelar', save: 'Salvar', delete: 'Excluir', edit: 'Editar', close: 'Fechar' },
     discover: { title: 'Descobrir Canais', search: 'Pesquisar canais...', categories: 'Categorias', sort: 'Ordenar', popular: 'Popular', recent: 'Recente', rating: 'Avaliação', price_low: 'Preço: Menor para Maior', price_high: 'Preço: Maior para Menor', no_results: 'Nenhum canal encontrado', subscribe: 'Assinar' },
     notifications: { title: 'Notificações', mark_all_read: 'Marcar todas como lidas', no_notifications: 'Nenhuma notificação ainda', subscription_expired: 'Assinatura Expirada', subscription_success: 'Assinatura Ativada', referral_credit: 'Crédito de Indicação Ganho', withdrawal_approved: 'Saque Aprovado' },
-    subscriptions: { title: 'Minhas Assinaturas', active: 'Ativa', expired: 'Expirada', expiring: 'Expirando', renew: 'Renovar', rate: 'Avaliar', report: 'Denunciar', open: 'Abrir', no_subs: 'Nenhuma assinatura ainda' },
+    subscriptions: { title: 'Minhas Assinaturas', active: 'Suas assinaturas ativas', expired: 'Expirada', expiring: 'Expirando', renew: 'Renovar', rate: 'Avaliar', report: 'Denunciar', open: 'Abrir', no_subs: 'Nenhuma assinatura ainda', scope: 'Esta página conta os canais aos quais você assina. Os inscritos dos seus canais aparecem em Meus Canais.' },
     channels: { title: 'Meus Canais', add: 'Adicionar Canal', edit: 'Editar', copy: 'Copiar', forward: 'Encaminhar', delete: 'Excluir', active: 'Ativo', inactive: 'Inativo', no_channels: 'Nenhum canal ainda', add_first: 'Adicione Seu Primeiro Canal', bot_admin_required: 'Acesso de Admin do Bot Necessário', bot_admin_instructions: 'Adicione @MySubsHub_bot como administrador ao seu canal primeiro' },
     referrals: { title: 'Programa de Indicação', balance: 'Saldo', referrals: 'Indicações', earned: 'Ganho', your_link: 'Seu Link de Indicação', copy_link: 'Copiar Link', earn_10_percent: 'Ganhe 10% em créditos quando amigos assinarem pelo seu link', credits_note: 'Créditos podem ser usados para assinaturas mas não podem ser sacados' },
     admin: { title: 'Painel Admin', channels: 'Todos os Canais', reports: 'Canais Denunciados', withdrawals: 'Saques Pendentes', approve: 'Aprovar', ban: 'Banir', dismiss: 'Dispensar' },
@@ -162,7 +162,7 @@ const mySubHubTranslationsV331 = {
     common: { loading: 'Yükleniyor...', retry: 'Tekrar Dene', cancel: 'İptal', save: 'Kaydet', delete: 'Sil', edit: 'Düzenle', close: 'Kapat' },
     discover: { title: 'Kanalları Keşfet', search: 'Kanal ara...', categories: 'Kategoriler', sort: 'Sırala', popular: 'Popüler', recent: 'Son', rating: 'Değerlendirme', price_low: 'Fiyat: Düşükten Yükseğe', price_high: 'Fiyat: Yüksekten Düşüğe', no_results: 'Kanal bulunamadı', subscribe: 'Abone Ol' },
     notifications: { title: 'Bildirimler', mark_all_read: 'Tümünü okundu olarak işaretle', no_notifications: 'Henüz bildirim yok', subscription_expired: 'Abonelik Süresi Doldu', subscription_success: 'Abonelik Etkinleştirildi', referral_credit: 'Referans Kredisi Kazanıldı', withdrawal_approved: 'Çekme Onaylandı' },
-    subscriptions: { title: 'Aboneliklerim', active: 'Aktif', expired: 'Süresi Dolmuş', expiring: 'Süresi Dolmak Üzere', renew: 'Yenile', rate: 'Değerlendir', report: 'Rapor Et', open: 'Aç', no_subs: 'Henüz abonelik yok' },
+    subscriptions: { title: 'Aboneliklerim', active: 'Aktif abonelikleriniz', expired: 'Süresi Dolmuş', expiring: 'Süresi Dolmak Üzere', renew: 'Yenile', rate: 'Değerlendir', report: 'Rapor Et', open: 'Aç', no_subs: 'Henüz abonelik yok', scope: 'Bu sayfa abone olduğunuz kanalları sayar. Kendi kanallarınızın abone sayısı Kanallarım bölümünde gösterilir.' },
     channels: { title: 'Kanallarım', add: 'Kanal Ekle', edit: 'Düzenle', copy: 'Kopyala', forward: 'İlet', delete: 'Sil', active: 'Aktif', inactive: 'Aktif Değil', no_channels: 'Henüz kanal yok', add_first: 'İlk Kanalınızı Ekleyin', bot_admin_required: 'Bot Yönetici Erişimi Gerekli', bot_admin_instructions: 'Önce @MySubsHub_bot\'u kanalınıza yönetici olarak ekleyin' },
     referrals: { title: 'Referans Programı', balance: 'Bakiye', referrals: 'Referanslar', earned: 'Kazanılan', your_link: 'Referans Linkiniz', copy_link: 'Linki Kopyala', earn_10_percent: 'Arkadaşlarınız linkiniz üzerinden abone olduğunda %10 kredi kazanın', credits_note: 'Krediler abonelikler için kullanılabilir ancak çekilemez' },
     admin: { title: 'Yönetici Paneli', channels: 'Tüm Kanallar', reports: 'Raporlanan Kanallar', withdrawals: 'Bekleyen Çekmeler', approve: 'Onayla', ban: 'Yasakla', dismiss: 'Reddet' },
@@ -1678,8 +1678,6 @@ function renderOwnerEarningsCard(data) {
   }
   const unpaid = Math.max(0, Number(data.unpaid_ton || 0));
   const reserved = Math.max(0, Number(data.reserved_ton || 0));
-  const wallet = data.wallet_address || window.ownerCreatorProfile?.wallet_address || window.currentUser?.wallet_address || userWallet?.account?.address || '';
-  const shortWallet = wallet ? `${String(wallet).slice(0, 8)}…${String(wallet).slice(-6)}` : '';
   return `
     <section class="glass-card p-5 mt-4 creator-earnings-card">
       <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -1692,19 +1690,9 @@ function renderOwnerEarningsCard(data) {
           <p class="text-xl sm:text-2xl font-bold text-emerald-400 font-mono">${formatTon(unpaid)} TON</p>
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-2 mb-4">
-        <div class="bg-slate-900/60 border border-slate-700/70 rounded-xl p-3 min-w-0">
-          <p class="text-[10px] uppercase tracking-wide text-slate-500">Reserved for payout</p>
-          <p class="text-base font-bold text-amber-300 mt-1 break-words">${formatTon(reserved)} TON</p>
-        </div>
-        <div class="bg-slate-900/60 border border-slate-700/70 rounded-xl p-3 min-w-0">
-          <p class="text-[10px] uppercase tracking-wide text-slate-500">Payout wallet</p>
-          <p class="text-xs font-mono text-slate-200 mt-2 break-all" title="${wallet ? escapeHtml(wallet) : 'No saved wallet'}">${wallet ? escapeHtml(shortWallet) : 'Not connected'}</p>
-        </div>
-      </div>
-      <div class="rounded-xl border border-slate-700/70 bg-slate-900/40 p-3">
-        <p class="text-xs font-semibold ${wallet ? 'text-emerald-300' : 'text-amber-300'}">${wallet ? 'TON payout wallet saved' : 'TON payout wallet not connected'}</p>
-        <p class="text-[11px] leading-relaxed text-slate-400 mt-1">${wallet ? 'This is the payout address saved when this Telegram account connected a TON wallet. It is not a generated or testing address. Disconnecting TON Connect does not erase it; connecting a different wallet updates the saved address.' : 'No creator payout address is saved yet. Connect your TON wallet using the control in the top bar.'} MySubHub administrators send creator payouts directly to this saved address. Check that it belongs to you and is on the correct TON network.</p>
+      <div class="bg-slate-900/60 border border-slate-700/70 rounded-xl p-3 mb-4 min-w-0">
+        <p class="text-[10px] uppercase tracking-wide text-slate-500">Reserved for payout</p>
+        <p class="text-base font-bold text-amber-300 mt-1 break-words">${formatTon(reserved)} TON</p>
       </div>
       <p class="text-[10px] leading-relaxed text-slate-500 mt-3">Creator payouts are processed by the platform. There is no withdrawal request form in the creator dashboard.</p>
     </section>`;
@@ -2618,6 +2606,7 @@ window.loadAdminChannels = async function() {
     if (!/^[0-9a-f-]{36}$/i.test(channelId)) return '';
     const name = escapeHtml(ch.channel_name || 'Unknown');
     const ownerName = escapeHtml(ch.owner_name || 'Unknown');
+    const ownerBanned = ch.owner_is_banned === true;
     const price = formatTon(ch.subscription_price || 0);
     const days = ch.duration_days || 30;
     const subs = ch.active_subscribers || 0;
@@ -2635,7 +2624,7 @@ window.loadAdminChannels = async function() {
         <div class="flex justify-between items-start mb-4">
           <div class="flex-1">
             <h3 class="font-semibold text-white text-lg">${openChannelControl}</h3>
-            <p class="text-slate-400 text-sm mt-1">Owner: ${ownerName} (@${escapeHtml(ch.owner_username || 'unknown')})</p>
+            <p class="text-slate-400 text-sm mt-1">Owner: ${ownerName} (@${escapeHtml(ch.owner_username || 'unknown')})${ownerBanned ? ' · <span class="text-rose-300 font-semibold">Banned</span>' : ''}</p>
             <p class="text-slate-400 text-sm mt-1">${price} TON / ${days} days • ${subs} subscribers</p>
             ${rating > 0 ? `<p class="text-yellow-400 text-sm mt-1">⭐ ${rating.toFixed(1)}/5 (${ch.review_count || 0} reviews)</p>` : ''}
           </div>
@@ -2644,10 +2633,40 @@ window.loadAdminChannels = async function() {
         <div class="flex flex-wrap gap-2">
           ${openChannelAction}
           <button type="button" onclick="toggleFeaturedChannel('${channelId}', ${ch.is_featured === true ? 'false' : 'true'})" class="btn-secondary px-4 py-2 rounded-xl text-xs">${ch.is_featured ? 'Remove featured' : '✦ Feature listing'}</button>
+          ${ownerBanned ? '<span class="inline-flex items-center px-3 py-2 rounded-xl text-xs bg-rose-500/10 text-rose-300 border border-rose-500/20">Owner banned</span>' : `<button type="button" onclick="adminBanChannelOwner('${channelId}')" class="bg-rose-500/15 border border-rose-500/30 text-rose-200 px-4 py-2 rounded-xl text-xs">Ban owner</button>`}
+          <button type="button" onclick="adminDeleteChannel('${channelId}')" class="bg-red-600/15 border border-red-500/30 text-red-200 px-4 py-2 rounded-xl text-xs">Delete channel</button>
         </div>
       </div>
     `;
   }).join('');
+};
+
+window.adminBanChannelOwner = async function(channelId) {
+  if (!window.isAdmin || !/^[0-9a-f-]{36}$/i.test(String(channelId || ''))) return;
+  const accepted = confirm('Ban this channel owner from MySubHub? All of their channel listings will be disabled and removed from Discovery. Existing paid subscriber entitlements and financial records will be preserved.');
+  if (!accepted) return;
+
+  const result = await apiFetch(`/api/admin/channels/${encodeURIComponent(channelId)}/ban-owner`, {
+    method: 'POST',
+    body: JSON.stringify({})
+  }, 0);
+  if (result?.error) { Toast.error(result.error); return; }
+  Toast.success('Owner banned and all of their listings disabled.');
+  await window.loadAdminChannels();
+};
+
+window.adminDeleteChannel = async function(channelId) {
+  if (!window.isAdmin || !/^[0-9a-f-]{36}$/i.test(String(channelId || ''))) return;
+  const accepted = confirm('Delete this channel listing from MySubHub? New subscriptions will stop and the channel-wide invite will be revoked. Existing subscriptions, creator earnings and financial history will be preserved.');
+  if (!accepted) return;
+
+  const result = await apiFetch(`/api/admin/channels/${encodeURIComponent(channelId)}/delete`, {
+    method: 'POST',
+    body: JSON.stringify({})
+  }, 0);
+  if (result?.error) { Toast.error(result.error); return; }
+  Toast.success('Channel listing deleted. Historical subscriptions and financial records were preserved.');
+  await window.loadAdminChannels();
 };
 
 window.toggleFeaturedChannel = async function(channelId, featured) {
@@ -3051,5 +3070,5 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('focus', () => window.loadNotifications?.(false));
 window.addEventListener('load', () => { init(); }, { once: true });
-console.log('MySubHub app.js v3.9.8 - restore admin Telegram channel inspection');
+console.log('MySubHub app.js v3.9.9 - subscription privacy and admin moderation');
 console.log('Language:', currentLanguage);
