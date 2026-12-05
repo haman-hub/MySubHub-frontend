@@ -1462,9 +1462,18 @@ window.initiatePurchase = async function(channelId) {
       : nowSeconds + 600;
     if (validUntil <= nowSeconds) throw new Error('Payment reference expired. Start checkout again.');
 
+    const paymentNetwork = String(initiation.paymentDetails.network || '');
+    const connectedChain = String(userWallet?.account?.chain || '');
+    if (paymentNetwork !== '-239') {
+      throw new Error('Checkout is not configured for TON mainnet. Payment has been stopped.');
+    }
+    if (connectedChain !== '-239') {
+      throw new Error('Connect your wallet to TON mainnet before paying.');
+    }
+
     const txResult = await tonConnectUI.sendTransaction({
       validUntil,
-      network: initiation.paymentDetails.network || '-3',
+      network: paymentNetwork,
       messages: [{
         address: initiation.paymentDetails.wallet,
         amount: initiation.paymentDetails.amountNano,
@@ -1675,6 +1684,13 @@ window.saveCreatorProfile = async function() {
 function renderOwnerEarningsCard(data) {
   if (!data || data.error) {
     return `<div class="glass-card p-4 mt-4"><p class="text-sm text-amber-300">${escapeHtml(data?.error || 'Could not load creator earnings.')}</p></div>`;
+  }
+  if (data.settlement_enabled === false) {
+    return `<section class="glass-card p-5 mt-4 creator-earnings-card border border-amber-500/30">
+      <h3 class="text-lg font-bold text-white">Creator earnings</h3>
+      <p class="text-sm text-amber-300 mt-2">Mainnet accounting is being prepared.</p>
+      <p class="text-xs text-slate-400 mt-2">${escapeHtml(data.ledger_message || 'Historical testnet earnings are preserved and are not available for mainnet payout.')}</p>
+    </section>`;
   }
   const unpaid = Math.max(0, Number(data.unpaid_ton || 0));
   const reserved = Math.max(0, Number(data.reserved_ton || 0));
@@ -2372,6 +2388,10 @@ window.sendAdminCreatorPayout = async function(ownerId) {
   try {
     const config = window.adminPayoutConfig || {};
     const chain = userWallet?.account?.chain ? String(userWallet.account.chain) : '';
+    if (String(config.network || '').toLowerCase() !== 'mainnet' || String(config.network_id || '') !== '-239') {
+      Toast.error('Creator payouts are available only when the backend is configured for TON mainnet.');
+      return;
+    }
     if (!userWallet?.account?.address || !tonConnectUI) {
       Toast.error('Connect the platform wallet first.');
       await window.connectAdminPayoutWallet();
@@ -2772,7 +2792,7 @@ async function initTonConnect() {
       tonConnectUI.onStatusChange(wallet => {
         userWallet = wallet || null;
         updateWalletUI();
-        if (wallet) saveWalletToBackend(wallet.account.address);
+        if (wallet) saveWalletToBackend(wallet.account.address, wallet.account.chain);
       });
       if (tonConnectUI.wallet) { userWallet = tonConnectUI.wallet; updateWalletUI(); }
     }
@@ -2792,16 +2812,28 @@ function updateWalletUI() {
   }
 }
 
-async function saveWalletToBackend(address) {
+async function saveWalletToBackend(address, chain) {
+  const walletChain = String(chain || '');
+  if (walletChain !== '-239') {
+    console.warn('Creator payout wallet was not saved: connect TON mainnet first.');
+    return { error: 'Connect TON mainnet before saving a creator payout wallet.' };
+  }
   try {
-    const result = await apiFetch('/api/auth/wallet', { method: 'POST', body: JSON.stringify({ wallet_address: address }) }, 0);
+    const result = await apiFetch('/api/auth/wallet', {
+      method: 'POST',
+      body: JSON.stringify({ wallet_address: address, wallet_chain: walletChain })
+    }, 0);
     if (!result?.error) {
       if (window.currentUser) window.currentUser.wallet_address = result.wallet_address || address;
       if (window.ownerCreatorProfile) window.ownerCreatorProfile.wallet_address = result.wallet_address || address;
       if (window.currentPage === 'owner') await window.loadOwnerDashboard();
       if (window.currentPage === 'admin' && window.isAdmin) await window.loadAdminDashboard();
     }
-  } catch (error) { console.warn('Wallet address was not saved to creator profile:', error); }
+    return result;
+  } catch (error) {
+    console.warn('Wallet address was not saved to creator profile:', error);
+    return { error: 'Wallet address could not be saved.' };
+  }
 }
 
 window.connectWallet = async function() { if (tonConnectUI) try { await tonConnectUI.openModal(); } catch { Toast.error('Wallet error'); } else Toast.error('Not ready'); };
@@ -3017,7 +3049,7 @@ async function init() {
     await authenticateUser();
     // Persist an already-connected TonConnect account as a creator payout address.
     if (userWallet?.account?.address) {
-      await saveWalletToBackend(userWallet.account.address);
+      await saveWalletToBackend(userWallet.account.address, userWallet.account.chain);
     }
 
     const navBar = document.getElementById('nav-bar');
